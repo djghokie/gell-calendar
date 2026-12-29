@@ -15,6 +15,11 @@
   ],
   "author": "Daniel Gay",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djghokie/gell-calendar.git"
+  },
+  "homepage": "https://github.com/djghokie/gell-calendar#readme",
   "dependencies": {
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
