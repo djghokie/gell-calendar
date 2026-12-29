@@ -1,14 +1,14 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import { TimePeriod } from '../../domain/timeperiod.js';
+import timeperiod from '../../domain/timeperiod.js';
 import { week } from '../../standard.js';
 
 describe('week time period', function() {
     let week_;
 
     beforeEach(function() {
-        week_ = new TimePeriod(week);
+        week_ = new timeperiod.class(week);
     })
 
     describe('forward iterator', function() {

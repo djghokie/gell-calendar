@@ -1,7 +1,9 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import * as timeperiod from '../../domain/timeperiod.js';
+import { materialize } from 'gell-domain/binding/javascript';
+
+import timeperiod from '../../domain/timeperiod.js';
 import { month } from '../../standard.js';
 
 import { assertEvent } from '../../ut/assert.js';
@@ -10,7 +12,8 @@ describe('month time period', function() {
     let timePeriod_;
 
     beforeEach(function() {
-        timePeriod_ = timeperiod.materialize(month);
+        timePeriod_ = materialize(month, timeperiod);
+        timePeriod_.def = month;
     })
 
     describe('calendar instance', function() {

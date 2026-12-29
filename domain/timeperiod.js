@@ -2,12 +2,11 @@ import assert from 'node:assert';
 import _ from 'lodash';
 
 import State from 'gell-state';
-import * as javascript from 'gell-domain/binding/javascript';
+import { materialize } from 'gell-domain/binding/javascript';
 
 import { add, intervalToDuration } from 'date-fns';
 
-import * as calendar from './calendar.js';
-import { dateFromArg } from '../util.js';
+import calendar from './calendar.js';
 
 const OPTIONS_FORWARD = { 
     yieldSnapshots: false
@@ -34,6 +33,12 @@ class TimePeriod extends State {
         this.def = def;
     }
 
+    /**
+     * WIP: does not allow for custom time periods (like season, fiscal year, etc)
+     * 
+     * @param {*} dateTime 
+     * @returns 
+     */
     instance(dateTime=Date.now()) {
         const ts = this.def.startF(dateTime).getTime();
 
@@ -41,11 +46,11 @@ class TimePeriod extends State {
 
         const step = { [durationAttribute]: 1 };
 
-        return calendar.materialize({
+        return materialize({
             startTs: ts,
             endTs: add(ts, step).getTime(),
             nameFormat
-        });
+        }, calendar);
     }
 
     modDuration(dateTime) {
@@ -69,11 +74,11 @@ class TimePeriod extends State {
              * WIP: calendar_ is really a projection of a time period
              *  - what attributes should be included?
              */
-            const calendar_ = calendar.materialize({
+            const calendar_ = materialize({
                 startTs: currentStart,
                 endTs: add(currentStart, step).getTime(),
                 nameFormat: this.def.nameFormat
-            });
+            }, calendar);
 
             yield defaulted.yieldSnapshots ? calendar_.snapshot() : calendar_;
 
@@ -106,7 +111,7 @@ class TimePeriod extends State {
 
 }
 
-const model = {
+export default {
     class: TimePeriod,
 
     attributes: {
@@ -118,23 +123,4 @@ const model = {
         // startF: 'derived',
         durationAttribute: 'string'
     }
-}
-
-function materialize(tp$) {
-    const tp_ = javascript.materialize(tp$, model)
-
-    // WIP: still haven't figured out how to materialize startF
-    tp_.def = tp$;
-
-    return tp_;
-}
-
-export {
-    TimePeriod,
-    materialize
-}
-
-export default {
-    TimePeriod,
-    materialize
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import { TimePeriod } from '../../domain/timeperiod.js';
+import timeperiod from '../../domain/timeperiod.js';
 import { day } from '../../standard.js';
 
 import { assertTimestamp } from '../../ut/assert.js';
@@ -10,7 +10,7 @@ describe('day time period', function() {
     let day_;
 
     beforeEach(function() {
-        day_ = new TimePeriod(day);
+        day_ = new timeperiod.class(day);
     })
 
     describe('forward iterator', function() {
