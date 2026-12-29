@@ -1,55 +1,89 @@
 import assert from 'node:assert';
-import _ from 'lodash';
+
+import { compile as compileTypes } from 'gell-domain/type/compiler';
+import { compileParams } from 'gell-domain/event/compiler';
+import { validate } from 'gell-domain/type/javascript';
 
 import { TimePeriods } from '../../domain/timeperiods.js';
 import { day, week } from '../../standard.js';
 
+import { assertEvent } from '../../ut/assert.js';
+
 import * as instance from '../../snapshot/instance.js';
 
-describe('snapshot time period instance', function() {
+const TRIGGERS = ['effect', 'api'];
+
+describe('timeperiod.instance', function() {
     let deps;
 
     beforeEach(function() {
-        const timePeriods = new TimePeriods(day, week);
-
         deps = this.deps.branch({
-            timePeriods
+            timePeriods: new TimePeriods(day, week)
         });
     })
 
-    describe('effect', function() {
-        beforeEach(function() {
+    describe('metadata', function() {
+        function failures(trigger, params) {
+            const spec = compileParams(instance.__metadata.triggers[trigger].params);
+
+            return validate(params, spec, compileTypes(), true).map(({ property }) => property);
+        }
+
+        it('defines name', function() {
+            assert.strictEqual(instance.__metadata.name, 'timeperiod.instance');
         })
-    
-        it('returns calendar_', async function() {
-            const calendar_ = await instance.effect({
-                params: {
-                    timePeriod: 'week'
-                },
-                deps
-            });
 
-            const calendar$ = calendar_.snapshot();
+        TRIGGERS.forEach(trigger => {
+            it(`${trigger} requires timePeriod only`, function() {
+                assert.deepStrictEqual(failures(trigger, {}), ['timePeriod']);
+                assert.deepStrictEqual(failures(trigger, { timePeriod: 'week' }), []);
+            })
 
-            assert(calendar$.startTs);
-        })
-    })
-
-    describe('api', function() {
-        beforeEach(function() {
-        })
-    
-        it('returns calendar_', async function() {
-            const calendar_ = await instance.api({
-                params: {
-                    timePeriod: 'week'
-                },
-                deps
-            });
-
-            const calendar$ = calendar_.snapshot();
-
-            assert(calendar$.startTs);
+            it(`${trigger} validates dateTime`, function() {
+                assert.deepStrictEqual(failures(trigger, { timePeriod: 'week', dateTime: '6/26/2024' }), []);
+                assert.deepStrictEqual(failures(trigger, { timePeriod: 'week', dateTime: 'invalid' }), ['dateTime']);
+            })
         })
     })
+
+    function defTests(trigger) {
+        describe(trigger, function() {
+            const invoke = params => instance[trigger]({ params, deps });
+
+            it('returns current calendar_ by default', async function() {
+                const calendar_ = await invoke({ timePeriod: 'week' });
+
+                const { startTs, endTs } = calendar_.snapshot();
+
+                assert(startTs <= Date.now());
+                assert(endTs > Date.now());
+            })
+
+            it('blank dateTime is the same as omitted', async function() {
+                const calendar_ = await invoke({ timePeriod: 'week', dateTime: '' });
+
+                assert(calendar_.snapshotAttribute('endTs') > Date.now());
+            })
+
+            it('returns calendar_ containing dateTime', async function() {
+                const ts = new Date('6/26/2024 15:30').getTime();
+
+                for (const dateTime of [ts, String(ts), '6/26/2024 15:30', new Date(ts)]) {
+                    const calendar_ = await invoke({ timePeriod: 'week', dateTime });
+
+                    assertEvent.bounds(calendar_, '6/23/2024', { weeks: 1 });
+                }
+            })
+
+            it('timePeriod is required', async function() {
+                await assert.rejects(invoke({}), /timePeriod is required/);
+            })
+
+            it('unknown timePeriod is not found', async function() {
+                await assert.rejects(invoke({ timePeriod: 'season' }), { status: 404 });
+            })
+        })
+    }
+
+    TRIGGERS.forEach(defTests);
 })

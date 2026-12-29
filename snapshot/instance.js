@@ -1,43 +1,66 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-function doInstance(timePeriod, dateTime, deps) {
-    const { timePeriods } = deps.resolve('timePeriods');
+import timestamp from 'gell-domain/type/standard/timestamp';
 
-    const tp_ = timePeriods.instance(timePeriod, dateTime);
-
-    assert(tp_, `time period (id=${timePeriod}) not defined`);
-
-    return tp_;
+export const __metadata = {
+    name: 'timeperiod.instance',
+    description: 'returns the CALENDAR instance of a predefined time period that contains a date (defaults to now)',
+    triggers: {
+        effect: {
+            params: {
+                timePeriod: 'string',
+                dateTime: {
+                    type: 'timestamp',
+                    optional: true
+                }
+            }
+        },
+        api: {
+            params: {
+                timePeriod: 'string',
+                dateTime: {
+                    type: 'timestamp',
+                    optional: true
+                }
+            }
+        }
+    }
 }
 
-export async function effect(event) {
-    const { params={}, deps } = event;
+function toDateTime(dateTime) {
+    if (_.isNil(dateTime) || dateTime === '') return undefined;
 
-    const { timePeriod, dateTime } = params;
-    assert(_.isString(timePeriod), 'timePeriod is required');
+    return _.isString(dateTime) ? timestamp.coerce(dateTime) : dateTime;
+}
 
+function doInstance({ timePeriod, dateTime }, deps) {
+    assert(timePeriod, 'timePeriod is required');
+
+    const { timePeriods } = deps.resolve('timePeriods');
+
+    const calendar_ = timePeriods.instance(timePeriod, toDateTime(dateTime));
+
+    if (!calendar_) throw Object.assign(new Error(`time period not found (id=${timePeriod})`), { status: 404 });
+
+    return calendar_;
+}
+
+export async function effect({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="timeperiod.instance")');
 
-    return doInstance(timePeriod, dateTime, deps);
+    return doInstance(params, deps);
 }
 
 /**
  * WIP: placeholder for getting an instance (calendar) from a predefined time period
- * 
- * @param {*} event 
- * @returns 
  */
-export async function api(event) {
-    const { params={}, deps } = event;
-    const { timePeriod, dateTime } = params;
-    assert(_.isString(timePeriod), 'timePeriod is required');
-
-    const { logger } = deps.resolve('logger')
+export async function api({ params={}, deps }) {
+    const { logger } = deps.resolve('logger');
 
     logger.info('executing api (name="timeperiod.instance")');
 
-    return doInstance(timePeriod, dateTime, deps);
+    return doInstance(params, deps);
 }
