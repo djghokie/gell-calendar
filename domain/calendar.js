@@ -1,4 +1,4 @@
-const { State } = require('gell');
+const { default: State } = require('gell-state');
 
 const javascript = require('gell-domain/binding/javascript');
 

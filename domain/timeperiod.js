@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { State } = require('gell');
+const { default: State } = require('gell-state');
 const javascript = require('gell-domain/binding/javascript');
 
 const { add, intervalToDuration } = require('date-fns');

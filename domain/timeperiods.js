@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const { State } = require('gell');
+const { default: State } = require('gell-state');
 
 const timeperiod = require('./timeperiod');
 
