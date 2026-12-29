@@ -1,5 +1,5 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
 function dateFromArg(arg) {
 	assert(arg);
@@ -10,6 +10,6 @@ function dateFromArg(arg) {
 	throw new Error(`invalid date argument ${arg}`);
 }
 
-module.exports = {
+export {
     dateFromArg
 }

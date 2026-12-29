@@ -1,13 +1,13 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { default: State } = require('gell-state');
-const javascript = require('gell-domain/binding/javascript');
+import State from 'gell-state';
+import * as javascript from 'gell-domain/binding/javascript';
 
-const { add, intervalToDuration } = require('date-fns');
+import { add, intervalToDuration } from 'date-fns';
 
-const calendar = require('./calendar');
-const { dateFromArg } = require('../util');
+import * as calendar from './calendar.js';
+import { dateFromArg } from '../util.js';
 
 const OPTIONS_FORWARD = { 
     yieldSnapshots: false
@@ -120,15 +120,21 @@ const model = {
     }
 }
 
-module.exports = {
+function materialize(tp$) {
+    const tp_ = javascript.materialize(tp$, model)
+
+    // WIP: still haven't figured out how to materialize startF
+    tp_.def = tp$;
+
+    return tp_;
+}
+
+export {
     TimePeriod,
+    materialize
+}
 
-    materialize: tp$ => {
-        const tp_ = javascript.materialize(tp$, model)
-
-        // WIP: still haven't figured out how to materialize startF
-        tp_.def = tp$;
-
-        return tp_;
-    }
+export default {
+    TimePeriod,
+    materialize
 }

@@ -1,10 +1,10 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const timeperiod = require('../../domain/timeperiod');
-const { month } = require('../../standard');
+import * as timeperiod from '../../domain/timeperiod.js';
+import { month } from '../../standard.js';
 
-const { assertEvent } = require('../../ut/assert');
+import { assertEvent } from '../../ut/assert.js';
 
 describe('month time period', function() {
     let timePeriod_;

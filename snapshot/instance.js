@@ -1,5 +1,5 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
 function doInstance(timePeriod, dateTime, deps) {
     const { timePeriods } = deps.resolve('timePeriods');
@@ -11,7 +11,7 @@ function doInstance(timePeriod, dateTime, deps) {
     return tp_;
 }
 
-exports.effect = async function(event) {
+export async function effect(event) {
     const { params={}, deps } = event;
 
     const { timePeriod, dateTime } = params;
@@ -30,7 +30,7 @@ exports.effect = async function(event) {
  * @param {*} event 
  * @returns 
  */
-exports.api = async function(event) {
+export async function api(event) {
     const { params={}, deps } = event;
     const { timePeriod, dateTime } = params;
     assert(_.isString(timePeriod), 'timePeriod is required');

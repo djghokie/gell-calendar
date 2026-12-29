@@ -1,15 +1,15 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { dateFromArg } = require('../util');
+import { dateFromArg } from '../util.js';
 
-const {
+import {
 	isValid,
 	isSameDay,
 	isSameHour,
 	add,
 	format
-} = require('date-fns');
+} from 'date-fns';
 
 const assertTimestamp = {
 	valid: ts => {
@@ -68,7 +68,7 @@ const assertEvent = {
 	},
 }
 
-module.exports = {
+export {
 	assertTimestamp,
 	assertDate,
 	assertEvent,

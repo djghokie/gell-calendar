@@ -1,8 +1,8 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { TimePeriod } = require('../../domain/timeperiod');
-const { week } = require('../../standard');
+import { TimePeriod } from '../../domain/timeperiod.js';
+import { week } from '../../standard.js';
 
 describe('week time period', function() {
     let week_;

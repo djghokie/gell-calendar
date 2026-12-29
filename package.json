@@ -2,7 +2,11 @@
   "name": "gell-calendar",
   "version": "0.0.1",
   "description": "gell-based approach to working with date ranges",
-  "main": "index.js",
+  "type": "module",
+  "exports": {
+    "./*.js": "./*.js",
+    "./*": "./*.js"
+  },
   "scripts": {
     "test": "mocha --recursive"
   },

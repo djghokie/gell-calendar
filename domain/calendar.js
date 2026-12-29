@@ -1,8 +1,8 @@
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const javascript = require('gell-domain/binding/javascript');
+import * as javascript from 'gell-domain/binding/javascript';
 
-const { format } = require('date-fns');
+import { format } from 'date-fns';
 
 class Calendar extends State {
 
@@ -31,8 +31,14 @@ const model = {
     }
 }
 
-module.exports = {
-    Calendar,
+const materialize = calendar$ => javascript.materialize(calendar$, model);
 
-    materialize: calendar$ => javascript.materialize(calendar$, model)
+export {
+    Calendar,
+    materialize
+}
+
+export default {
+    Calendar,
+    materialize
 }

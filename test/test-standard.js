@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const standard = require('../standard');
+import standard from '../standard.js';
 
-const { format } = require('date-fns');
+import { format } from 'date-fns';
 
 describe('standard time periods', function() {
     beforeEach(function() {

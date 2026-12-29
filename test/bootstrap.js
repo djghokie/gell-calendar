@@ -1,7 +1,7 @@
-const { default: DependencyContainer } = require('gell-dependency/container');
+import DependencyContainer from 'gell-dependency/container';
 
-exports.mochaGlobalSetup = z => {}
-exports.mochaGlobalTeardown = z => {}
+export const mochaGlobalSetup = z => {}
+export const mochaGlobalTeardown = z => {}
 
 function beforeAll() {
 	const logger = console;
@@ -15,7 +15,7 @@ function setupContext(...args) {
 	// });
 }
 
-exports.mochaHooks = {
+export const mochaHooks = {
 	beforeAll: [beforeAll],
 
 	beforeEach: [setupContext]

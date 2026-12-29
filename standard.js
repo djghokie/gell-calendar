@@ -1,10 +1,10 @@
-const {
+import {
 	startOfHour,
 	startOfDay,
 	startOfWeek,
 	startOfMonth,
 	startOfYear
-} = require('date-fns');
+} from 'date-fns';
 
 const hour = {
 	id: 'hour',
@@ -56,10 +56,18 @@ const year = {
 	durationAttribute: 'years'
 }
 
-module.exports = {
+export {
 	hour,
-    day,
-    week,
-    month,
+	day,
+	week,
+	month,
+	year
+}
+
+export default {
+	hour,
+	day,
+	week,
+	month,
 	year
 }

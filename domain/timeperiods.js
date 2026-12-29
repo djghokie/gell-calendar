@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const timeperiod = require('./timeperiod');
+import * as timeperiod from './timeperiod.js';
 
 /**
  * WIP: probably change this name to catalog
@@ -29,6 +29,10 @@ class TimePeriods extends State {
 
 }
 
-module.exports = {
+export {
+    TimePeriods
+}
+
+export default {
     TimePeriods
 }
